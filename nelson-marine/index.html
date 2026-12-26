@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Book boat service | Nelson Marine, Newberg OR</title>
+<meta name="description" content="Concept demo: set up your boat to scale, see a sample service range and pick a drop-off day.">
+<meta name="theme-color" content="#0c2236">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230c2236'/%3E%3Cpath d='M4 13h24l-5 9H8z' fill='%23dba63f'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/barlow-semi-700.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><b>Nelson Marine</b><span>Newberg, Oregon</span></a>
+  <nav aria-label="Views">
+    <a href="#" id="nav-c">Book service</a>
+    <a href="#owner" id="nav-o">Owner view <i id="newcount" hidden></i></a>
+  </nav>
+  <a class="tel" href="tel:+15037022660">503-702-2660</a>
+</header>
+<div class="plank" aria-hidden="true"></div>
+
+<main id="customer">
+  <section class="head">
+    <h1>Book your boat in</h1>
+    <div class="types" id="types" role="radiogroup" aria-label="Boat type"></div>
+  </section>
+
+  <section class="stagewrap" aria-label="Boat diagram">
+    <div id="stage"></div>
+    <label class="len"><span class="lenlabel">Boat length</span><input type="range" id="length" min="14" max="32" step="1"></label>
+    <output id="lenout" for="length"></output>
+  </section>
+
+  <div class="work">
+    <section class="panel eng" aria-labelledby="h-eng">
+      <h2 id="h-eng">Engine</h2>
+      <div class="drives" id="drives" role="radiogroup" aria-label="Engine type"></div>
+      <p class="hint" id="drivehint" hidden></p>
+      <div class="two">
+        <label>Brand<select id="brand"></select></label>
+        <label>Horsepower<select id="hp"></select></label>
+      </div>
+      <p class="hint" id="hphint" hidden></p>
+      <label>Boat year, make and model <small>optional</small><input id="make" maxlength="60" autocomplete="off"></label>
+    </section>
+    <section class="panel" aria-labelledby="h-svc">
+      <h2 id="h-svc">What it needs</h2>
+      <div class="svcs" id="svcs"></div>
+    </section>
+  </div>
+
+  <div class="work second" id="book">
+    <section class="panel" aria-labelledby="h-est">
+      <h2 id="h-est">Sample estimate</h2>
+      <div id="estimate" aria-live="polite"></div>
+      <p class="fine">Sample prices, not Nelson Marine's. The final repair invoice follows a hands-on inspection by Nelson Marine.</p>
+      <button class="btn line" id="printdraft" type="button">Print intake sheet</button>
+    </section>
+    <section class="panel" aria-labelledby="h-cal">
+      <div class="calhead"><h2 id="h-cal">Drop-off day</h2><div><button type="button" class="sq" id="prev" aria-label="Earlier weeks">←</button><b id="month"></b><button type="button" class="sq" id="next" aria-label="Later weeks">→</button></div></div>
+      <div id="cal"></div>
+      <p class="hint" id="calhint"></p>
+    </section>
+  </div>
+
+  <form class="panel form" id="form" novalidate>
+    <h2>Your details</h2>
+    <div class="fgrid">
+      <label>Name<input name="name" autocomplete="name" maxlength="80"><em></em></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="24"><em></em></label>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="120"><em></em></label>
+      <label>Drop-off time<select name="time" id="time"></select></label>
+      <label class="wide">What have you noticed? <small>optional</small><textarea name="msg" rows="3" maxlength="600"></textarea></label>
+      <div class="wide photos"><label class="btn line" for="photos">Add photos</label><input type="file" id="photos" accept="image/*" multiple><span id="thumbs"></span><small id="photohint">Up to 3: engine cover, data plate or the damage.</small></div>
+      <label class="check wide"><input type="checkbox" name="insurance"> This is an insurance claim</label>
+    </div>
+    <div class="send"><button class="btn go" type="submit">Request drop-off</button><p id="formnote" role="status"></p></div>
+    <p class="fine">In this demo, requests save in your browser and aren't sent to the shop.</p>
+  </form>
+
+  <div class="bar" id="bar">
+    <div><span>Sample range</span><strong id="barrange"></strong></div>
+    <div><span>Shop time</span><b id="barhours"></b></div>
+    <div class="bd"><span>Drop-off</span><b id="bardate"></b></div>
+    <a class="btn go" href="#book" id="barbtn">Pick a drop-off day</a>
+  </div>
+</main>
+
+<main id="ownerview" hidden></main>
+
+<footer>
+  <p><b>Nelson Marine</b> 23675 NE Dunberg Loop, Newberg. Monday to Friday, 9 am to 6 pm. Closed weekends and major holidays. One-year guarantee on repairs.</p>
+  <p>Concept demo by Firline Works. Shop facts come from nelsonmarinenewberg.com. Prices, hours, bay counts and customers are made up. Winterizing, shrink-wrap and trailer bearing or light work aren't on the website's service list and are shown as examples.</p>
+</footer>
+
+<dialog id="done"></dialog>
+<div id="sheet" aria-hidden="true"></div>
+<script src="js/model.js"></script>
+<script src="js/boat.js"></script>
+<script src="js/customer.js"></script>
+<script src="js/owner.js"></script>
+</body>
+</html>

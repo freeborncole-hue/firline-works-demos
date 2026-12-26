@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cabinetry studio | Imperial Cabinets &amp; Millwork</title>
+<meta name="description" content="Concept demo: draw custom cabinetry to scale and request a site measure from Imperial Cabinets &amp; Millwork.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg id="defs" width="0" height="0" aria-hidden="true"></svg>
+<header class="bar">
+  <a href="#" class="brand">Imperial <span>Cabinets &amp; Millwork</span></a>
+  <nav aria-label="Views"><a href="#" id="navC">Studio</a><a href="#owner" id="navO">Owner view</a></nav>
+</header>
+
+<main id="customer">
+  <div class="studio">
+    <section class="stage" aria-label="Cabinet elevation">
+      <div class="stagehead"><p id="caption" aria-live="polite"></p>
+        <div class="seg" role="group" aria-label="Drawing view"><button type="button" id="vR" aria-pressed="true">Finished</button><button type="button" id="vL" aria-pressed="false">Line drawing</button></div></div>
+      <div id="draw"></div>
+      <div class="tray" id="tray" aria-live="polite"></div>
+      <dl class="block" id="block">
+        <div class="price"><dt>Sample range</dt><dd id="range"></dd></div>
+        <div><dt>Boxes</dt><dd id="boxes"></dd></div>
+        <div><dt>Shop lead time</dt><dd id="lead"></dd></div>
+        <a class="btn" href="#request" id="goReq">Request<span class="lg">&nbsp;a measure</span></a>
+      </dl>
+    </section>
+    <form class="panel" id="panel" onsubmit="return false" aria-label="Cabinet options">
+      <h1>Draw your cabinetry to scale</h1>
+      <p class="lede">All prices here are sample estimates. The final bid follows an on-site measure by Imperial Cabinets &amp; Millwork.</p>
+      <fieldset><legend>Project</legend><div class="types" id="oType"></div></fieldset>
+      <fieldset><legend>Size</legend><div id="oSize"></div></fieldset>
+      <fieldset><legend>Door style</legend><div class="doors" id="oDoor"></div></fieldset>
+      <fieldset><legend>Wood and finish</legend><div class="woods" id="oWood"></div><div class="paints" id="oPaint"></div></fieldset>
+      <fieldset><legend>Construction</legend><div class="two" id="oTier"></div><p class="hint" id="tierNote"></p></fieldset>
+      <fieldset><legend>Hardware</legend><div class="hws" id="oHw"></div></fieldset>
+      <fieldset><legend>Interior organizers</legend><div class="orgs" id="oOrg"></div></fieldset>
+      <section class="est" aria-labelledby="estH"><h2 id="estH">Sample estimate</h2><table id="lines"></table>
+        <p class="hint">Sample rates, not Imperial's prices. Leaves out countertops, appliances, plumbing and electrical.</p></section>
+    </form>
+  </div>
+
+  <section class="request" id="request" aria-labelledby="reqH">
+    <div id="reqBody">
+      <h2 id="reqH">Request a site measure</h2>
+      <p class="lede">Pick a time and the shop gets this drawing, its specs and your notes together.</p>
+      <form id="reqForm" novalidate>
+        <fieldset class="when"><legend>Preferred time</legend><div class="days" id="days"></div><div class="wins" id="wins"></div><p class="err" id="eSlot" role="alert"></p></fieldset>
+        <div class="grid">
+          <label>Name<input name="name" autocomplete="name" maxlength="80"><span class="err" role="alert"></span></label>
+          <label>Email<input name="email" type="email" autocomplete="email" maxlength="120"><span class="err" role="alert"></span></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="30"><span class="err" role="alert"></span></label>
+          <label>Project city<input name="city" autocomplete="address-level2" maxlength="60"><span class="err" role="alert"></span></label>
+          <label>I am a<select name="role"><option>Homeowner</option><option>Designer or architect</option><option>Builder</option></select></label>
+          <label>Plans or photos<input name="files" type="file" multiple accept="image/*,.pdf,.dwg,.dxf"><small>This demo records file names only.</small></label>
+          <label class="full">Notes for the shop<textarea name="message" rows="3" maxlength="800"></textarea></label>
+        </div>
+        <button class="btn solid" type="submit">Send request</button>
+      </form>
+    </div>
+    <aside class="spec" aria-labelledby="specH"><h2 id="specH">Your spec brief</h2><div id="specDraw"></div><dl id="spec"></dl><button type="button" class="btn line" id="printC">Print one-page brief</button></aside>
+  </section>
+  <footer><p>Concept demo built by Firline Works for Imperial Cabinets &amp; Millwork. Everything you enter stays in this browser and nothing is sent.</p><p>4800 NE 185th Dr, Portland, OR 97230. Monday to Friday, 9 am to 5 pm.</p></footer>
+</main>
+
+<main id="owner" hidden>
+  <div class="ohead"><h1>Shop projects</h1>
+    <nav class="tabs" aria-label="Owner sections"><a href="#owner" data-tab="projects">Projects</a><a href="#owner/calendar" data-tab="calendar">Calendar</a><a href="#owner/rates" data-tab="rates">Rate sheet</a></nav>
+    <button type="button" class="btn line sm" id="reset">Reset demo data</button></div>
+  <section id="tProjects">
+    <div class="filters"><div class="stages" id="stages" role="group" aria-label="Filter by status"></div>
+      <div class="tools"><input type="search" id="q" placeholder="Search name, city, wood or reference" aria-label="Search projects"><select id="fType" aria-label="Project type"></select><button type="button" class="btn line sm" id="csv">Export CSV</button></div></div>
+    <div class="split"><div id="list"></div><div id="detail" tabindex="-1"></div></div>
+  </section>
+  <section id="tCalendar" hidden><div id="cal"></div><div id="shop"></div></section>
+  <section id="tRates" hidden><div id="rates"></div></section>
+  <footer><p>Sample projects with made-up clients. Data is stored only in this browser.</p></footer>
+</main>
+
+<div id="sheet" aria-hidden="true"></div>
+<dialog id="dlg"><p>Reset the demo? This clears every request and rate change and restores four sample projects.</p><div><button type="button" class="btn line" id="dNo">Keep my data</button><button type="button" class="btn solid" id="dYes">Reset</button></div></dialog>
+<div id="toast" role="status"></div>
+<script src="js/model.js"></script><script src="js/draw.js"></script><script src="js/customer.js"></script><script src="js/owner.js"></script><script src="js/app.js"></script>
+</body>
+</html>

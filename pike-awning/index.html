@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design an awning | Pike Awning Co. concept demo</title>
+<meta name="description" content="Interactive awning designer and quote desk, a concept demo for Pike Awning Co. in Portland, Oregon.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 8h24v12a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0z' fill='%2322313a'/%3E%3Cpath d='M12 8h8v12a4 4 0 0 1-8 0z' fill='%23c79a4b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#design"><b>Pike Awning Co.</b><span>Portland, since 1891</span></a>
+  <nav aria-label="Main"><a href="#design" data-nav="design">Design</a><a href="#owner" data-nav="owner">Owner view</a></nav>
+  <a class="tel" href="tel:+15036245600">(503) 624-5600</a>
+</header>
+<main id="design-view" class="design"></main>
+<main id="owner-view" class="owner" hidden></main>
+<dialog id="sheet-dlg" aria-label="Spec sheet"><div class="dlg-bar"><b>Spec sheet</b><span><button class="btn" data-act="print">Print or save PDF</button><button class="btn ghost" data-act="close-sheet">Close</button></span></div><div id="sheet" class="sheet"></div></dialog>
+<div id="print" class="sheet"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This designer needs JavaScript.</noscript>
+<script src="scene.js"></script><script src="data.js"></script><script src="customer.js"></script><script src="owner.js"></script><script src="main.js"></script>
+</body>
+</html>

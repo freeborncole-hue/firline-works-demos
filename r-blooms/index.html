@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Event Flower Studio | R. Bloom's of Lake Oswego (concept demo)</title>
+<meta name="description" content="Concept demo: compose wedding and event flowers, see a sample quote and request a consultation.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/ibarra.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-bar no-print">
+  <p>Concept demo by Firline Works. <span>Sample prices and fictional events, saved only in this browser.</span></p>
+  <nav aria-label="Demo view"><a href="#studio" id="to-customer">Customer view</a><a href="#owner" id="to-owner">Owner dashboard</a></nav>
+</div>
+<header class="site no-print">
+  <a href="#studio" class="logo"><img src="assets/logo.png" width="238" height="48" alt="R. Bloom's of Lake Oswego"></a>
+  <nav aria-label="Sections" class="sections"><a href="#studio">Studio</a><a href="#pieces">Pieces</a><a href="#date">Date</a><a href="#request">Request</a></nav>
+  <a class="tel" href="tel:+15036365876">(503) 636-5876</a>
+</header>
+<main id="main">
+  <div id="customer" class="no-print">
+    <section id="studio" class="studio" aria-labelledby="h-studio">
+      <div class="intro"><h1 id="h-studio">Compose your event flowers</h1>
+      <p>A starting point for your consultation with Richard and the design team.</p></div>
+      <div class="stage">
+        <div class="boards" id="boards">
+          <figure class="board-b"><div id="svg-bouquet"></div><figcaption><span id="cap-bouquet"></span></figcaption></figure>
+          <figure class="board-s"><div id="svg-scene"></div>
+            <div class="scene-tabs seg" role="group" aria-label="Scene" id="scene-tabs"><button type="button" data-scene="bouquet" class="only-m">Bouquet</button><button type="button" data-scene="table">Table</button><button type="button" data-scene="arch">Arch</button></div>
+            <figcaption><span id="cap-scene"></span></figcaption></figure>
+        </div>
+        <div class="stems"><ul id="stem-strip" aria-label="Blooms and greens on this board"></ul><p id="season-note" role="status"></p></div>
+      </div>
+      <form class="controls" id="controls" onsubmit="return false">
+        <fieldset><legend>Occasion</legend><div class="opts two" id="opt-occasion"></div></fieldset>
+        <fieldset><legend>Season</legend><div class="seg" id="opt-season"></div></fieldset>
+        <fieldset><legend>Palette</legend><div class="pals" id="opt-palette"></div><div id="custom-mix" hidden></div></fieldset>
+      </form>
+      <form class="controls tune" id="tune" onsubmit="return false">
+        <fieldset><legend>Style</legend><div class="opts styles" id="opt-style"></div></fieldset>
+        <div class="full"><label for="fullness">Fullness <output id="full-out" for="fullness"></output></label><input type="range" id="fullness" min="1" max="5" step="1"><div class="ends" aria-hidden="true"><span>Airy</span><span>Lush</span></div></div>
+      </form>
+    </section>
+    <div class="plan">
+      <div class="plan-main">
+        <section id="pieces" aria-labelledby="h-pieces"><h2 id="h-pieces">Choose your pieces</h2>
+          <div class="guests"><label for="guests">Guests</label><input id="guests" type="number" min="1" max="600" inputmode="numeric"><p id="guest-hint"></p><button type="button" class="link" id="use-tables"></button></div>
+          <ul id="items" class="items"></ul>
+          <h3>Delivery and setup</h3><div id="services" class="services"></div>
+        </section>
+        <section id="date" aria-labelledby="h-date"><h2 id="h-date">Pick your event date</h2><div id="calendar"></div></section>
+        <section id="request" aria-labelledby="h-request"><h2 id="h-request">Request a consultation</h2><div id="request-body"></div></section>
+      </div>
+      <aside class="quote" id="quote" aria-label="Sample quote"></aside>
+    </div>
+    <footer class="site-foot"><div><strong>R. Bloom's of Lake Oswego</strong><p>267 A Ave, Lake Oswego, OR 97034<br>In a historic Victorian Italianate building, serving Lake Oswego since 1989</p></div>
+      <p>Monday to Friday, 10 AM to 5 PM<br>Saturday, 10 AM to 4 PM<br>Sunday closed</p>
+      <p class="fine">Concept demo by Firline Works, not an official R. Bloom's page. Every price, recipe and event here is a sample. R. Bloom's confirms final stems, seasonal availability and pricing.</p></footer>
+    <a class="m-quote" href="#quote"><span>Sample total</span><strong id="m-total"></strong><span class="go">See quote</span></a>
+  </div>
+  <div id="owner" class="no-print" hidden></div>
+</main>
+<div id="print" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite" class="no-print"></div>
+<script src="js/data.js"></script><script src="js/flora.js"></script><script src="js/customer.js"></script><script src="js/owner.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plan an event at The Butler Barn (prototype)</title>
+<meta name="description" content="Prototype event planner for The Butler Barn in Scholls, Oregon. All prices are samples.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 17 16 4l14 13v11H2z' fill='%23513c2e'/%3E%3Cpath d='M12 28V17h8v11z' fill='%23f7f6f1'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="proto" id="badge"><strong>Prototype.</strong> Prices are samples. The Butler Barn confirms final pricing.</p>
+<header>
+  <a class="word" href="#plan">The Butler Barn</a>
+  <nav aria-label="Views"><a href="#plan" id="n-plan">Plan an event</a><a href="#owner" id="n-owner">Owner dashboard</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<div id="v-plan">
+  <section class="hero" aria-labelledby="h1">
+    <div class="htext">
+      <h1 id="h1">Plan your day on the berry farm</h1>
+      <p>Pick a date, set your guest count and see the barn laid out, with a sample estimate as you go.</p>
+      <a class="btn" href="#builder" data-a="start">Start planning</a>
+    </div>
+  </section>
+  <div class="wrap" id="builder">
+    <div class="steps">
+      <section aria-labelledby="s1"><h2 id="s1">Your event</h2><div id="types"></div>
+        <div class="guest"><label for="guests">Guests</label><output id="gout" for="guests">120</output><input type="range" id="guests" min="25" max="250" step="1" value="120"><div class="ends"><span>25</span><span>250</span></div></div>
+      </section>
+      <section aria-labelledby="s2"><h2 id="s2">Date</h2><div id="when"></div><div id="cal"></div></section>
+      <section aria-labelledby="s3"><h2 id="s3">Ceremony, spaces and extras</h2><div id="opts"></div></section>
+      <section aria-labelledby="s4"><h2 id="s4">Floor plan</h2><p class="sub">Tap a table to name it. Table counts and room limits are sample figures, not a surveyed plan.</p><div id="planctl"></div><div id="plan"></div><div id="tlabel"></div></section>
+    </div>
+    <aside id="est" aria-label="Sample estimate"></aside>
+    <section class="req" id="request" aria-labelledby="s5"><h2 id="s5">Send your request</h2><div id="reqbody">
+      <form id="form" novalidate>
+        <fieldset class="seg3"><legend>What would you like?</legend>
+          <label><input type="radio" name="kind" value="both" checked><span>Proposal and tour</span></label><label><input type="radio" name="kind" value="proposal"><span>Proposal only</span></label><label><input type="radio" name="kind" value="tour"><span>Tour only</span></label></fieldset>
+        <div class="two">
+          <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name"><p class="err" id="e-name"></p></div>
+          <div class="f"><label for="f-partner">Partner or company <span>(optional)</span></label><input id="f-partner" name="partner"></div>
+          <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"><p class="err" id="e-email"></p></div>
+          <div class="f"><label for="f-phone">Phone <span>(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="f tourf"><label for="f-tdate">Preferred tour date</label><input id="f-tdate" name="tdate" type="date"><p class="err" id="e-tdate"></p></div>
+          <div class="f tourf"><label for="f-ttime">Preferred tour time</label><select id="f-ttime" name="ttime"><option>10:00 AM</option><option>1:00 PM</option><option>4:00 PM</option></select></div>
+        </div>
+        <div class="f"><label for="f-msg">Anything we should know? <span>(optional)</span></label><textarea id="f-msg" name="msg" rows="3"></textarea></div>
+        <p class="err" id="e-form" role="alert"></p>
+        <button class="btn" type="submit">Send request</button>
+        <p class="note">In this prototype, requests are saved in your browser only. Nothing is emailed to the venue.</p>
+      </form></div><div id="done" tabindex="-1" hidden></div>
+    </section>
+  </div>
+  <div class="mbar" id="mbar"></div>
+</div>
+<div id="v-owner" hidden></div>
+</main>
+<footer><p>Independent concept by Firline Works for The Butler Barn, 22242 SW Scholls Ferry Road, Beaverton, Oregon. Venue details and photos come from butlerbarn.com, viewed December 22, 2026. Prices, capacities, terms and customers are samples.</p></footer>
+<dialog id="proposal" aria-label="Event proposal summary"></dialog>
+<dialog id="ask" aria-labelledby="askh"><form method="dialog"><h2 id="askh">Reset demo data?</h2><p>This removes requests you submitted and restores the sample inquiries, calendar and price sheet.</p><div class="row"><button class="btn ghost" value="no">Keep my data</button><button class="btn" value="yes">Reset demo data</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This planner needs JavaScript.</noscript>
+<script src="app.js"></script>
+</body>
+</html>

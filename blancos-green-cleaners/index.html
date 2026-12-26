@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbfaf4">
+<title>Blancos Green Cleaners: estimate and booking demo</title>
+<meta name="description" content="Interactive estimate, booking and dispatch demo made for Blancos Green Cleaners LLC in Tualatin, Oregon.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a href="#" class="brand"><img src="assets/logo.png" width="510" height="344" alt="Blancos Green Cleaners LLC"></a>
+  <nav aria-label="Views"><a href="#" data-nav="customer">Get an estimate</a><a href="#owner" data-nav="owner">Owner view</a></nav>
+</header>
+
+<main id="v-customer">
+  <div class="studio">
+    <form class="ctl" id="ctl" aria-label="About your space">
+      <h1>Price your clean, room by room</h1>
+      <fieldset><legend>Space</legend><div class="seg" id="f-type"></div></fieldset>
+      <fieldset><legend id="l-beds">Bedrooms</legend><div class="seg num" id="f-beds"></div></fieldset>
+      <fieldset><legend id="l-baths">Bathrooms</legend><div class="seg num" id="f-baths"></div></fieldset>
+      <div class="fs"><label class="lg" for="sqft">Square footage <output id="sqftOut" for="sqft"></output></label><input type="range" id="sqft" min="600" max="5000" step="50"><div class="ends"><span>600</span><span>5,000</span></div></div>
+      <fieldset><legend>Type of clean</legend><div class="opts" id="f-service"></div></fieldset>
+      <fieldset><legend>How often</legend><div class="opts freq" id="f-freq"></div><p class="hint" id="freqHint"></p></fieldset>
+      <fieldset><legend>Eco add-ons</legend><div class="chips" id="f-addons"></div><label class="ck" id="everyWrap"><input type="checkbox" id="every"><span>Include add-ons on every visit, not just the first</span></label></fieldset>
+      <div class="fs"><label class="lg" for="city">City</label><select id="city"></select></div>
+      <label class="ck"><input type="checkbox" id="isNew"><span id="newLbl"></span></label>
+    </form>
+
+    <div class="stage"><div class="pin">
+      <section class="est" aria-label="Estimate">
+        <div class="price"><p class="k">First visit</p><p class="big" id="first"></p><p id="then"></p></div>
+        <dl><div><dt>Time on site</dt><dd id="time"></dd></div><div><dt>Team</dt><dd id="team"></dd></div></dl>
+        <a class="btn" href="#book" id="toBook">Pick a time</a>
+      </section>
+      <p class="sample"><b>Sample estimate.</b> These rates are placeholders. Blancos Green Cleaners confirms the final price.</p>
+      <div id="plan"></div>
+      <div class="under">
+        <section aria-labelledby="ckName"><div class="ckhead"><h2 id="ckName" aria-live="polite"></h2><div><button type="button" class="ic" id="prevRoom" aria-label="Previous room">←</button><button type="button" class="ic" id="nextRoom" aria-label="Next room">→</button></div></div><ul class="check" id="ckList"></ul></section>
+        <section aria-labelledby="h-lines"><h2 id="h-lines">Estimate details</h2><table class="lines" id="lines"></table><button type="button" class="lnk" id="print1">Print this quote</button></section>
+      </div>
+    </div></div>
+  </div>
+
+  <section class="book" id="book" aria-labelledby="h-book" tabindex="-1">
+    <div id="bookForm">
+      <h2 id="h-book">Request a visit</h2>
+      <div class="bk">
+        <div>
+          <div class="calhead"><h3 id="calName"></h3><div><button type="button" class="ic" id="calPrev" aria-label="Earlier weeks">←</button><button type="button" class="ic" id="calNext" aria-label="Later weeks">→</button></div></div>
+          <div class="cal" id="cal" role="group" aria-label="Preferred date"></div>
+          <p class="err" id="e-date" role="alert"></p>
+          <h3 id="slotName">Arrival window</h3>
+          <div class="slots" id="slots" role="group" aria-labelledby="slotName"></div>
+          <p class="err" id="e-slot" role="alert"></p>
+        </div>
+        <form id="contact" novalidate>
+          <div class="two"><div class="fd"><label for="name">Full name</label><input id="name" autocomplete="name"><p class="err" id="e-name" role="alert"></p></div>
+          <div class="fd"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel"><p class="err" id="e-phone" role="alert"></p></div></div>
+          <div class="fd"><label for="email">Email</label><input id="email" type="email" autocomplete="email"><p class="err" id="e-email" role="alert"></p></div>
+          <div class="fd"><label for="address">Street address <i>optional</i></label><input id="address" autocomplete="street-address"></div>
+          <div class="fd"><label for="notes">Problem areas, pets or access notes <i>optional</i></label><textarea id="notes" rows="3" maxlength="600"></textarea></div>
+          <label class="ck"><input type="checkbox" id="okText"><span>Blancos may text me about this booking</span></label>
+          <p class="sum" id="sum"></p>
+          <button class="btn wide" type="submit">Send booking request</button>
+          <p class="hint">No contract and nothing to pay now. This is a demo, so the request goes only to the owner view in this browser.</p>
+        </form>
+      </div>
+    </div>
+    <div id="done" hidden tabindex="-1"></div>
+  </section>
+</main>
+
+<main id="v-owner" hidden>
+  <div class="ohead"><h1>Owner dashboard</h1><div class="tabs" role="tablist" aria-label="Dashboard sections"><button role="tab" data-tab="bookings" id="t-bookings" aria-controls="p-bookings">Bookings</button><button role="tab" data-tab="schedule" id="t-schedule" aria-controls="p-schedule">Schedule</button><button role="tab" data-tab="rates" id="t-rates" aria-controls="p-rates">Rates</button></div><button type="button" class="lnk" id="reset">Reset Demo Data</button></div>
+  <section id="p-bookings" role="tabpanel" aria-labelledby="t-bookings"></section>
+  <section id="p-schedule" role="tabpanel" aria-labelledby="t-schedule" hidden></section>
+  <section id="p-rates" role="tabpanel" aria-labelledby="t-rates" hidden></section>
+</main>
+
+<footer><p><b>Blancos Green Cleaners LLC</b>, Tualatin, Oregon. <a href="tel:+15037244282">(503) 724-4282</a>, <a href="mailto:blancosgreencleaners@gmail.com">blancosgreencleaners@gmail.com</a></p><p>Interactive demo by Firline Works. Sample rates, checklists and fictional bookings, saved only in this browser.</p></footer>
+
+<dialog id="resetDlg" aria-labelledby="rdT"><h2 id="rdT">Reset demo data?</h2><p>This removes requests you sent, restores the sample rates and brings back the four fictional bookings.</p><div class="row"><button type="button" class="btn ghost" id="rdNo">Keep my changes</button><button type="button" class="btn" id="rdYes">Reset data</button></div></dialog>
+<div id="toast" role="status"></div>
+<div id="print" aria-hidden="true"></div>
+<script src="data.js"></script><script src="plan.js"></script><script src="customer.js"></script><script src="owner.js"></script>
+</body>
+</html>

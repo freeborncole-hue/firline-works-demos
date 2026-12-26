@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Goat & Bear Grooming · Booking studio demo</title>
+<meta name="description" content="Interactive booking demo built for Goat & Bear Grooming Salon in Tigard, Oregon.">
+<link rel="icon" href="assets/mark.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="demo"><p>Demo built for Goat &amp; Bear by Firline Works. The calendar is a sample and nothing here reaches the salon.</p>
+  <nav aria-label="Demo view"><a href="#" id="toCustomer">Customer</a><a href="#owner" id="toOwner">Owner dashboard</a></nav></div>
+
+<div id="customer">
+  <header class="top">
+    <img src="assets/logo.png" alt="Goat &amp; Bear Grooming Salon" width="227" height="60">
+    <p><a href="tel:+15037477825">(503) 747-7825</a><span>10115 SW Nimbus Ave, Suite 400, Tigard</span></p>
+  </header>
+  <section class="hero">
+    <div><h1>Book your dog’s groom and see the price first</h1>
+      <p>Tell us your dog’s size and coat. You’ll get an estimate from the salon’s posted price ranges, then choose an open time with the groomer you like.</p>
+      <a class="btn" href="#studio" id="start">Start with your dog</a></div>
+    <img src="assets/salon-desk.jpg" alt="Four dogs at the Goat &amp; Bear front desk in Tigard" width="883" height="1100">
+  </section>
+
+  <main class="studio" id="studio">
+    <form id="form" novalidate>
+      <section aria-labelledby="h-dog"><h2 id="h-dog">Your dogs</h2>
+        <div id="dogTabs" class="tabs" role="group" aria-label="Dogs on this visit"></div>
+        <div id="dog"></div>
+      </section>
+      <section aria-labelledby="h-time"><h2 id="h-time">Groomer and time</h2><div id="when"></div></section>
+      <section aria-labelledby="h-you"><h2 id="h-you">You</h2>
+        <div class="fields">
+          <label>Your name<input id="oName" type="text" autocomplete="name"></label>
+          <label>Phone<input id="oPhone" type="tel" autocomplete="tel" inputmode="tel"></label>
+          <label>Email<input id="oEmail" type="email" autocomplete="email"></label>
+          <label class="wide">Anything the groomer should know<textarea id="oNote" rows="2" placeholder="Haircut you like, sore spots, who is picking up"></textarea></label>
+        </div>
+        <label class="check"><input type="checkbox" id="okHealth"><span>No fleas or ticks right now, and no dog on this visit is pregnant or nursing. The salon can’t groom those dogs until later.</span></label>
+        <label class="check"><input type="checkbox" id="okPolicy"><span>I know the final price is set after the groom and depends on coat condition at check-in. Changes need 48 hours’ notice, or the salon’s $25 fee applies.</span></label>
+        <div id="errors" role="alert"></div>
+        <button class="btn big" type="submit" id="submit">Request this appointment</button>
+      </section>
+    </form>
+    <aside class="card" id="card" aria-label="Appointment card" aria-live="polite"></aside>
+  </main>
+  <footer><p>Groom, bath, nail, teeth, de-shed and de-matting prices come from the salon’s <a href="https://www.goatnbeargrooming.com/services-pricing-2" rel="noopener" target="_blank">posted price list</a>. Weight brackets, table times, shifts, the puppy groom, the blueberry facial and paw balm are samples for this demo. The salon is not taking new cats for grooming or bathing.</p></footer>
+</div>
+
+<div id="owner" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="printArea"></div>
+<div id="toast" role="status"></div>
+<a id="mobileBar" href="#card" hidden></a>
+<script src="data.js"></script><script src="core.js"></script><script src="dog.js"></script><script src="customer.js"></script><script src="owner.js"></script>
+</body>
+</html>

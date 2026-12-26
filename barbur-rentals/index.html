@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Barbur Rentals event planner (concept demo)</title>
+<meta name="description" content="Guest-count event rental planner concept built by Firline Works for Barbur Rentals in Tigard, Oregon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d3a2d'/%3E%3Cpath d='M4 17 16 7l12 10M7 16v9m18-9v9' stroke='%23f6e7c4' stroke-width='2.500' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a class="wm" href="#plan">Barbur Rentals</a><nav class="nav" aria-label="Views"><a href="#plan">Plan an event</a><a href="#owner">Owner view</a></nav></header>
+<main>
+<div id="v-plan">
+  <section class="hero" aria-label="Event planner">
+    <div class="ctl">
+      <h1>How many guests are coming?</h1>
+      <div class="gnum"><button type="button" data-a="gMinus" aria-label="One fewer guest">&minus;</button><input id="guestNum" inputmode="numeric" maxlength="3" aria-label="Guest count"><button type="button" data-a="gPlus" aria-label="One more guest">+</button></div>
+      <input id="guests" type="range" min="20" max="300" step="1" aria-label="Guest count, 20 to 300"><div class="ends"><span>20</span><span>300</span></div>
+      <h2 id="l-ev">Event</h2><div id="events" class="pick two" role="group" aria-labelledby="l-ev"></div>
+      <h2 id="l-se">Seating</h2><div id="seating" class="pick three" role="group" aria-labelledby="l-se"></div>
+      <div class="pair"><div><h2><label for="date">Event date</label></h2><input id="date" type="date"><p id="dateErr" class="err" role="alert"></p></div><div><h2 id="l-li">Linens: <span id="linenName"></span></h2><div id="linens" class="sw" role="group" aria-labelledby="l-li"></div></div></div>
+    </div>
+    <div class="view"><div id="plan"></div><div id="caption" aria-live="polite"></div><p id="fit"></p></div>
+  </section>
+  <p class="badge"><b>Sample rates.</b> Item prices come from Barbur's website on Dec 22, 2026. Delivery, setup and damage fees are samples. Barbur Rentals confirms final availability and rates.</p>
+  <div class="cols">
+    <div class="main">
+      <section aria-labelledby="h-list"><div class="hrow"><h2 id="h-list">Your rental list</h2><button type="button" class="link" id="resetAll" data-a="resetAll" hidden>Restore all suggestions</button></div><p class="lead">Sized from your guest count. Change any quantity. One price covers up to four days.</p><div id="items"></div></section>
+      <section id="delivery" aria-labelledby="h-del"><h2 id="h-del">Delivery and pickup</h2><div class="zipbox"><div><label for="zip">Delivery ZIP</label><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div><div id="zipOut" class="zipout" aria-live="polite"></div></div>
+        <div id="zipChips" class="chips" role="group" aria-label="Example ZIPs"><button type="button" data-a="zipChip" data-v="97223">Tigard</button><button type="button" data-a="zipChip" data-v="97034">Lake Oswego</button><button type="button" data-a="zipChip" data-v="97062">Tualatin</button><button type="button" data-a="zipChip" data-v="97005">Beaverton</button><button type="button" data-a="zipChip" data-v="97201">Portland</button><button type="button" data-a="zipChip" data-v="97132">Newberg</button></div>
+        <div id="services"></div><div id="window"></div></section>
+      <section id="request" aria-labelledby="h-req"><form id="form" novalidate><h2 id="h-req">Request these rentals</h2><p class="lead">No payment now. Barbur checks stock for your dates and replies.</p><div class="fgrid">
+        <label>Name<input id="f-name" autocomplete="name" maxlength="80"><span class="err" data-err="name"></span></label>
+        <label>Email<input id="f-email" type="email" autocomplete="email" maxlength="120"><span class="err" data-err="email"></span></label>
+        <label>Phone<input id="f-phone" type="tel" autocomplete="tel" maxlength="24"><span class="err" data-err="phone"></span></label>
+        <label id="slotWrap">Delivery window<select id="slot"></select></label>
+        <label id="addrWrap" class="wide">Event address<input id="f-address" autocomplete="street-address" maxlength="140"><span class="err" data-err="address"></span></label>
+        <label class="wide">Anything the crew should know? (optional)<textarea id="f-notes" rows="3" maxlength="600"></textarea></label></div><p id="formErr" class="err" role="alert"></p><button class="btn">Send request</button></form><div id="done" hidden></div></section>
+    </div>
+    <aside id="quote" aria-label="Estimate"></aside>
+  </div>
+</div>
+<div id="v-owner" hidden><div class="ohead"><h1>Owner view</h1><div class="btns"><button type="button" class="btn line" data-o="csv">Export CSV</button><button type="button" class="btn line" data-o="reset">Reset demo data</button></div></div><div id="otabs" role="group" aria-label="Owner sections"></div><div id="obody"></div></div>
+</main>
+<footer>Concept demo by Firline Works for Barbur Rentals, 9820 SW Tigard St, Tigard, OR 97223, 503-246-4268. Orders shown are fictional samples and everything is saved in this browser only.</footer>
+<div class="mbar"><button type="button" data-a="toQuote"><small>Estimated total</small><b id="mTotal"></b></button><a class="btn" href="#request" data-a="toForm">Request</a></div>
+<dialog id="sheet" aria-label="Packing and quote list"></dialog>
+<dialog id="ask"><form method="dialog"><h2>Reset demo data?</h2><p>This removes requests you submitted and restores the four sample orders, prices, stock and delivery rates.</p><div class="btns"><button class="btn line" value="no">Keep my data</button><button class="btn" value="yes">Reset</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This planner needs JavaScript.</noscript>
+<script src="data.js"></script><script src="core.js"></script><script src="customer.js"></script><script src="owner.js"></script>
+</body>
+</html>

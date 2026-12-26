@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plan your fence | The Fence Company, Sherwood OR</title>
+<meta name="description" content="Concept demo: lay out a fence line, see the style and get a sample range before a site measure.">
+<meta name="theme-color" content="#14352B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2314352B'/%3E%3Cpath d='M6 27V11l4-4 4 4v16zm12 0V11l4-4 4 4v16z' fill='%23C58652'/%3E%3Cpath d='M4 15h24v3H4z' fill='%23F2DF3F'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="#1D2422" stroke-width=".95" fill="none"/></pattern>
+</defs></svg>
+
+<header class="top">
+  <a class="mark" href="#">The Fence Company</a>
+  <span class="cred">Sherwood, OR. CCB# 260178</span>
+  <nav aria-label="Views">
+    <a href="#" data-nav="plan">Plan a fence</a>
+    <a href="#owner" data-nav="owner">Owner view<span id="newCount" class="count" hidden></span></a>
+  </nav>
+  <a class="tel" href="tel:+15032146336">(503) 214-6336</a>
+</header>
+
+<main id="customer">
+  <div class="planner">
+    <div class="stage" id="stage">
+      <div class="elev-pane">
+        <div class="elev-wrap" id="elev" tabindex="0" role="group" aria-label="Fence line, scrolls sideways"></div>
+        <div class="nudge"><button type="button" id="elevL" aria-label="Scroll fence line left">←</button><button type="button" id="elevR" aria-label="Scroll fence line right">→</button></div>
+      </div>
+      <div class="yard-pane">
+        <div id="yard"></div>
+        <button type="button" class="turn" id="rotate">Rotate view</button>
+        <span class="legend" id="oldKey" hidden><i></i>Old fence out</span>
+      </div>
+      <div class="stage-tabs" role="group" aria-label="Preview"><button type="button" data-pane="elev" aria-pressed="true">Fence</button><button type="button" data-pane="yard" aria-pressed="false">Yard</button></div>
+    </div>
+
+    <div class="work">
+      <div class="controls">
+        <h1>Plan your fence</h1>
+
+        <section aria-labelledby="hStyle">
+          <h2 id="hStyle">Style</h2>
+          <div class="styles" id="styles" role="radiogroup" aria-labelledby="hStyle"></div>
+          <div class="row-h"><h3 id="hHeight">Height</h3>
+            <div class="seg" id="heights" role="radiogroup" aria-labelledby="hHeight"></div></div>
+          <p class="note" id="heightNote" hidden></p>
+        </section>
+
+        <section aria-labelledby="hRuns">
+          <div class="sec-h"><h2 id="hRuns">Fence runs</h2><p><b id="totalFt"></b> total</p></div>
+          <p class="note">One run per straight side. Type a length, or drag the yellow dots in the yard.</p>
+          <div id="runs"></div>
+          <button type="button" class="btn line" id="addRun">Add a run</button>
+          <p class="err" id="runErr" role="alert" hidden></p>
+        </section>
+
+        <section aria-labelledby="hGates">
+          <h2 id="hGates">Gates</h2>
+          <div id="gates"></div>
+          <div class="adders">
+            <button type="button" class="btn line" data-gate="walk">Add 4 ft walk gate</button>
+            <button type="button" class="btn line" data-gate="drive">Add 12 ft double drive gate</button>
+            <button type="button" class="btn line" data-gate="custom">Add custom width</button>
+          </div>
+          <p class="err" id="gateErr" role="alert" hidden></p>
+        </section>
+
+        <section aria-labelledby="hSite">
+          <h2 id="hSite">Site and finish</h2>
+          <div class="row-h"><h3 id="hGrade">Grade</h3><div class="seg" id="grade" role="radiogroup" aria-labelledby="hGrade"><button type="button" role="radio" data-v="0">Flat</button><button type="button" role="radio" data-v="1">Sloped</button></div></div>
+          <div class="toggles">
+            <label class="tog"><span><b>Tear out the old fence</b><small>Remove it and haul it away</small></span><input type="checkbox" role="switch" id="tTear"></label>
+            <label class="tog"><span><b>Concrete post footings</b><small id="footNote"></small></span><input type="checkbox" role="switch" id="tConc"></label>
+            <label class="tog" id="stainRow"><span><b>Stain and seal the wood</b><small id="stainNote"></small></span><input type="checkbox" role="switch" id="tStain"></label>
+          </div>
+          <div class="tones" id="tones" role="radiogroup" aria-label="Stain colour" hidden></div>
+        </section>
+
+        <section aria-labelledby="hTake">
+          <h2 id="hTake">Material takeoff</h2>
+          <table class="take" id="takeoff"></table>
+          <p class="note" id="takeNote"></p>
+        </section>
+      </div>
+
+      <aside class="est" aria-label="Sample estimate">
+        <div class="est-in">
+          <h2>Sample estimate</h2>
+          <p class="price" id="price" aria-live="polite"></p>
+          <table class="lines" id="lines"></table>
+          <a class="btn solid" href="#request" id="goReq">Request a site measure</a>
+          <button type="button" class="btn line" data-print="draft">Print estimate summary</button>
+          <p class="note">Sample rates, not The Fence Company’s pricing. The final bid follows an on-site measure by The Fence Company.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section class="request" id="request" aria-labelledby="hReq">
+    <div class="req-in">
+      <form id="form" novalidate>
+        <h2 id="hReq">Request a site measure</h2>
+        <fieldset class="when"><legend>Preferred day</legend><div class="days" id="days"></div>
+          <div class="seg wins" id="wins" role="radiogroup" aria-label="Preferred time"></div>
+          <p class="note" id="whenNote">Monday to Friday, 8 to 5. Closed Dec 24, Dec 25 and Jan 1.</p></fieldset>
+        <div class="fields">
+          <label>Name<input name="name" autocomplete="name"></label>
+          <label>Property city or address<input name="place" autocomplete="street-address"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+          <label>Email<input name="email" type="email" autocomplete="email"></label>
+          <label>Contact me by<select name="method"><option>Email</option><option>Phone</option></select></label>
+          <label>Language<select name="lang"><option>English</option><option>Español</option></select></label>
+          <label>Property type<select name="kind"><option>Residential</option><option>Commercial</option></select></label>
+          <label class="wide">Notes for the crew<textarea name="notes" rows="3" maxlength="600"></textarea></label>
+          <label class="check wide"><input type="checkbox" name="hero"><span>Veteran or first responder. Ask about the Hero Discount.</span></label>
+          <label class="check wide"><input type="checkbox" name="sign"><span>I’d display a yard sign. Ask about the Yard Sign Discount.</span></label>
+        </div>
+        <p class="err" id="formErr" role="alert" hidden></p>
+        <button class="btn solid" type="submit">Send request</button>
+        <p class="note">Demo only: the request is saved in this browser and appears in the owner view. Nothing is sent to The Fence Company.</p>
+      </form>
+      <div id="done" hidden tabindex="-1"></div>
+      <div class="sheet-prev"><div class="sheet" id="preview" aria-label="Estimate summary preview"></div></div>
+    </div>
+  </section>
+  <div class="mbar"><div><span>Sample estimate</span><b id="mPrice"></b></div><a class="btn solid" href="#request" id="mGo">Request measure</a></div>
+</main>
+
+<main id="ownerView" hidden></main>
+
+<footer class="foot">Concept demo by Firline Works for The Fence Company. Prices, crews and leads are samples. Everything you enter stays in this browser.</footer>
+<div id="sheet" class="sheet" aria-hidden="true"></div>
+<dialog id="ask"><p></p><div><button type="button" class="btn line" value="no">Cancel</button><button type="button" class="btn solid" value="yes"></button></div></dialog>
+<script src="js/model.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/customer.js"></script>
+<script src="js/owner.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

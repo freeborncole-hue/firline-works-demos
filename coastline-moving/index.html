@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan your move | Coastline Moving Company</title>
+<meta name="description" content="Build a room-by-room inventory, see it load into the truck and request a move date. Demo with sample rates.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17303f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317303f'/%3E%3Cpath d='M4 10h15v12H4zM20 14h5l3 4v4h-8z' fill='%23f0a93c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#plan"><b>Coastline Moving</b><span>Hillsboro, Oregon</span></a>
+  <nav aria-label="Views"><a href="#plan" data-nav="plan">Plan a move</a><a href="#owner" data-nav="owner">Owner view <i id="newBadge" hidden></i></a></nav>
+  <a class="tel" href="tel:+15038121044">(503) 812-1044</a>
+</header>
+
+<main id="customer">
+  <section class="stage" aria-label="Your truck">
+    <div id="scene"></div>
+    <div class="rig"><div id="truck"></div><div id="rigTabs" class="rigtabs" hidden></div></div>
+    <div class="card">
+      <p class="lab">Sample estimate</p>
+      <p class="price" id="price" aria-live="polite"></p>
+      <ul class="facts"><li id="fTruck"></li><li id="fCrew"></li><li id="fHours"></li></ul>
+      <div class="meter"><div class="bar"><i id="fillBar"></i></div><p><b id="fillPct"></b> <span id="fillCf"></span></p></div>
+      <a class="btn amber" href="#book" id="toBook">Pick a date</a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section id="things">
+      <h1>What are you moving?</h1>
+      <p class="sub">Add what's going. The truck above loads as you go.</p>
+      <fieldset class="types"><legend class="vh">Type of move</legend><div class="seg" id="types"></div></fieldset>
+      <fieldset class="scope" id="scopeBox" hidden><legend>What does the crew do?</legend><div class="seg" id="scopes"></div></fieldset>
+      <div class="starts"><span>Start from</span><div id="presets"></div><button type="button" class="link" id="undo" hidden>Undo</button></div>
+      <div class="rooms" id="rooms" role="group" aria-label="Rooms"></div>
+      <div class="items" id="items"></div>
+    </section>
+
+    <section id="route">
+      <h2>Where is it going?</h2>
+      <div class="ends"><div id="endFrom"></div><div id="endTo"></div></div>
+      <p class="sub" id="driveNote"></p>
+    </section>
+
+    <section id="packing">
+      <h2>Packing and extras</h2>
+      <div class="packs" id="packs"></div>
+      <div class="extras" id="extras"></div>
+    </section>
+
+    <section id="book">
+      <div id="bookForm">
+        <h2>Pick a date</h2>
+        <div class="cols">
+          <div>
+            <div class="calhead"><button type="button" class="ic" id="calPrev" aria-label="Previous month">‹</button><b id="calTitle" aria-live="polite"></b><button type="button" class="ic" id="calNext" aria-label="Next month">›</button></div>
+            <div class="cal" id="cal"></div>
+            <p class="sub" id="dayNote" aria-live="polite"></p>
+            <fieldset><legend>Arrival</legend><div class="seg" id="windows"></div></fieldset>
+          </div>
+          <form id="form" novalidate>
+            <div class="grid">
+              <div class="f"><label for="name">Name</label><input id="name" autocomplete="name" maxlength="80"><p class="err" hidden></p></div>
+              <div class="f"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" maxlength="30"><p class="err" hidden></p></div>
+              <div class="f wide"><label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="120"><p class="err" hidden></p></div>
+              <div class="f" id="wFrom"><label for="addrFrom">From, street address</label><input id="addrFrom" maxlength="120"><p class="err" hidden></p></div>
+              <div class="f" id="wTo"><label for="addrTo">To, street address <i id="toOpt">Optional</i></label><input id="addrTo" maxlength="120"><p class="err" hidden></p></div>
+              <div class="f wide"><label for="notes">Anything the crew should know? <i>Optional</i></label><textarea id="notes" rows="2" maxlength="400"></textarea></div>
+            </div>
+            <table class="lines"><caption>Sample estimate</caption><tbody id="lines"></tbody></table>
+            <p class="err" id="formErr" role="alert" hidden></p>
+            <div class="acts"><button class="btn amber" type="submit">Request this move</button><button class="btn line" type="button" id="printBtn">Print inventory sheet</button></div>
+          </form>
+        </div>
+      </div>
+      <div id="done" hidden tabindex="-1"></div>
+    </section>
+  </div>
+</main>
+
+<main id="owner" hidden></main>
+
+<footer>
+  <p>Coastline Moving Company, 163 SW Freeman Ave, Hillsboro, OR 97123. US DOT 4150220, MC 1605271.</p>
+  <p>This is a demo. Every rate, volume, time and truck size here is a sample estimate. Coastline Moving Company confirms the final moving quote. Requests stay in this browser. Built by Firline Works.</p>
+</footer>
+<div id="sheet" aria-hidden="true"></div>
+<script src="js/model.js"></script>
+<script src="js/truck.js"></script>
+<script src="js/customer.js"></script>
+<script src="js/owner.js"></script>
+</body>
+</html>
