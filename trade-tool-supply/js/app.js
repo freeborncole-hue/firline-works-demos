@@ -1,0 +1,5 @@
+(function(){const T=TTS,S=document.getElementById('shop'),O=document.getElementById('owner');let was=null;
+T.badge=()=>{const n=T.db.orders.filter(o=>o.status==='New Quote').length,b=document.getElementById('newCount');b.hidden=!n;b.textContent=n;b.setAttribute('aria-label',n+' new');};
+function route(){const own=location.hash.startsWith('#owner');S.hidden=own;O.hidden=!own;document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('data-on',a.dataset.nav===(own?'owner':'shop')));document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===(own?'owner':'shop')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.title=own?'Owner dashboard | Trade Tool Supply':'Trade Tool Supply | Bulk quotes and will-call';if(was===true&&!own)T.shopHome();if(own)T.owner();T.shop();T.badge();if(was!==own)scrollTo(0,0);was=own;}
+addEventListener('hashchange',route);addEventListener('storage',e=>{if(e.key===T.KEY){T.load();route();}if(e.key===T.CART){T.loadCart();T.shop();}});route();})();

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plan your roof | CLR Roofing LLC, Newberg OR</title>
+<meta name="description" content="Concept demo: draw your roof to scale, see a sample range and request an on-site inspection.">
+<meta name="theme-color" content="#232b31">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23232b31'/%3E%3Cpath d='M4 21L16 9l12 12' fill='none' stroke='%23e58a4e' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M3 21L20 5l17 16" fill="none" stroke="#e58a4e" stroke-width="5"/></svg>CLR Roofing<span>&nbsp;LLC</span></a>
+  <span class="cred">Newberg, Oregon. CCB# 225991</span>
+  <nav aria-label="Views">
+    <a href="#" data-nav="customer">Plan a roof</a>
+    <a href="#owner" data-nav="owner">Owner view<span id="newCount" class="count" hidden></span></a>
+  </nav>
+  <a class="tel" href="tel:+19714121515">(971) 412-1515</a>
+</header>
+
+<main id="customer">
+  <div class="planner">
+    <div class="stage">
+      <div class="draw" id="draw">
+        <div id="scene"></div>
+        <div class="turn"><button type="button" id="turnL" aria-label="Turn the house left">←</button><button type="button" id="turnR" aria-label="Turn the house right">→</button></div>
+      </div>
+      <div class="band">
+        <div class="sec-fig"><div data-section></div><p id="pitchText"></p></div>
+        <dl class="figs">
+          <div><dt>Roof surface</dt><dd id="area"></dd></div>
+          <div><dt>Squares to order</dt><dd id="squares"></dd></div>
+          <div><dt>Crew days</dt><dd id="days"></dd></div>
+        </dl>
+        <div class="price">
+          <h2>Sample estimate</h2>
+          <p id="price" aria-live="polite"></p>
+          <p class="fine">Final bid follows an on-site inspection.</p>
+          <a class="btn" href="#request" id="toRequest">Request an inspection</a>
+        </div>
+      </div>
+    </div>
+
+    <form id="plan" class="controls" autocomplete="off">
+      <h1>Plan your roof</h1>
+      <p class="lede">Set it up like your building. The drawing and range follow along.</p>
+
+      <fieldset><legend>What do you need?</legend><div class="opts two" id="fService"></div></fieldset>
+
+      <div id="repairBox" hidden>
+        <fieldset><legend>What happened?</legend><div class="opts two" id="fIssue"></div></fieldset>
+        <div class="field"><div class="row"><label for="repairArea">Area that needs work</label><output id="repairOut"></output></div>
+          <input type="range" id="repairArea" name="repairArea" min="50" max="600" step="10"></div>
+        <label class="check"><input type="checkbox" name="tarp"><span>Emergency tarp first</span><b data-price="tarp"></b></label>
+      </div>
+
+      <div class="field">
+        <div class="row"><label for="footprint">Building footprint</label><span class="num"><input type="number" id="footNum" min="800" max="5000" step="50" inputmode="numeric" aria-label="Footprint in square feet"> sq ft</span></div>
+        <input type="range" id="footprint" name="footprint" min="800" max="5000" step="50" aria-describedby="footHint">
+        <p class="hint" id="footHint">The ground the building covers, garage included. Upper floors don't count twice.</p>
+      </div>
+      <fieldset><legend>Stories</legend><div class="seg" id="fStories"></div></fieldset>
+
+      <div id="slopeBox">
+        <fieldset><legend>Roof pitch</legend><div class="seg pics" id="fPitch"></div></fieldset>
+        <fieldset><legend>Roof shape</legend><div class="seg pics three" id="fShape"></div></fieldset>
+      </div>
+      <p class="hint flatnote" id="flatNote" hidden>A low-slope roof drains at about ¼ inch per foot, so pitch and roof shape are already set.</p>
+
+      <fieldset><legend id="matLegend">Material</legend><div class="opts mats" id="fMaterial"></div></fieldset>
+      <fieldset><legend>Color <b id="colorName"></b></legend><div class="sws" id="fColor"></div></fieldset>
+
+      <fieldset><legend>Old layers to tear off</legend><div class="seg three" id="fLayers"></div>
+        <div class="sec-m" data-section></div>
+        <p class="hint" id="layerHint"></p></fieldset>
+
+      <fieldset class="adds"><legend>Add-ons</legend>
+        <div class="sky"><span id="skyLab">Skylights</span>
+          <div class="step" role="group" aria-labelledby="skyLab"><button type="button" id="skyDn" aria-label="One fewer skylight">−</button><output id="skyN" aria-live="polite"></output><button type="button" id="skyUp" aria-label="One more skylight">+</button></div>
+          <div class="seg mini" id="fSkyMode"></div></div>
+        <label class="check"><input type="checkbox" name="cricket"><span>Chimney cricket<small>Sheds water around the chimney</small></span><b data-price="cricket"></b></label>
+        <label class="check"><input type="checkbox" name="gutters"><span>Seamless gutters<small id="gutHint"></small></span><b data-price="gutters"></b></label>
+        <label class="check" id="ridgeRow"><input type="checkbox" name="ridge"><span>Ridge vent upgrade<small id="ridgeHint"></small></span><b data-price="ridge"></b></label>
+      </fieldset>
+    </form>
+  </div>
+
+  <section class="request" id="request" tabindex="-1" aria-label="Estimate and inspection request">
+    <div class="sheet">
+      <h2>What's in the range</h2>
+      <table><tbody id="lines"></tbody><tfoot><tr><th scope="row">Midpoint</th><td id="mid"></td></tr></tfoot></table>
+      <p class="big" id="price2"></p>
+      <p class="fine">These are sample prices, not CLR Roofing's pricing. The final bid follows an on-site roof inspection by CLR Roofing LLC.</p>
+      <button type="button" class="btn line" id="printBtn">Print the estimate brief</button>
+    </div>
+    <div id="formWrap">
+      <form id="req" novalidate>
+        <h2>Request a roof inspection</h2>
+        <p class="lede">Estimates are free. Pick a time and CLR Roofing confirms it.</p>
+        <div class="cal-h"><h3 id="calLab">Day</h3><div><button type="button" id="calPrev" aria-label="Earlier weeks">←</button><button type="button" id="calNext" aria-label="Later weeks">→</button></div></div>
+        <div class="cal" id="cal" role="group" aria-labelledby="calLab"></div>
+        <fieldset><legend id="winLab">Time</legend><div class="seg three wins" id="wins"></div></fieldset>
+        <p class="err" id="e-slot" hidden></p>
+        <div class="grid">
+          <div class="f"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80"><p class="err" id="e-name" hidden></p></div>
+          <div class="f"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30"><p class="err" id="e-phone" hidden></p></div>
+          <div class="f wide"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120"><p class="err" id="e-email" hidden></p></div>
+          <div class="f wide"><label for="address">Street address</label><input id="address" name="address" autocomplete="street-address" maxlength="120"><p class="err" id="e-address" hidden></p></div>
+          <div class="f"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" maxlength="60"><p class="err" id="e-city" hidden></p></div>
+          <div class="f"><label for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10"><p class="err" id="e-zip" hidden></p></div>
+          <div class="f wide"><label for="notes">Anything we should know? <i>Optional</i></label><textarea id="notes" name="notes" rows="3" maxlength="800"></textarea></div>
+        </div>
+        <label class="check"><input type="checkbox" name="insurance"><span>This may be an insurance claim</span></label>
+        <div class="photos"><label class="btn line" for="photos">Add roof photos</label><input type="file" id="photos" accept="image/*" multiple class="vh"><span id="phNote">Up to 4. Ground-level shots are fine.</span><div id="thumbs"></div></div>
+        <p class="err" id="e-send" role="alert" hidden></p>
+        <button class="btn wide" type="submit">Send request</button>
+      </form>
+      <div id="done" hidden tabindex="-1"></div>
+    </div>
+  </section>
+</main>
+
+<main id="owner" hidden></main>
+
+<footer class="foot">
+  <div><b>CLR Roofing LLC</b><p>601 Dolash Ct., Newberg, Oregon<br><a href="mailto:info@clrroofingllc.com">info@clrroofingllc.com</a><br><a href="tel:+19714121515">(971) 412-1515</a></p></div>
+  <div><b>From clrroofingllc.com</b><p>Licensed, bonded and insured, CCB# 225991. CertainTeed Certified. 5-year warranty on new roof and gutter installations, covering leaks due to workmanship.</p></div>
+  <div><b>Concept demo by Firline Works</b><p>Prices, crew pace and sample leads are made up. Requests stay in this browser and are not sent to CLR Roofing.</p></div>
+</footer>
+
+<div id="brief" aria-hidden="true"></div>
+<script src="js/model.js"></script>
+<script src="js/house.js"></script>
+<script src="js/customer.js"></script>
+<script src="js/owner.js"></script>
+</body>
+</html>

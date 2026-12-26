@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>JONESES Shed Designer (concept demo)</title>
+<meta name="description" content="Interactive shed designer concept built by Firline Works for JONESES Distinctive Sheds & Playhouses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 30 16 16 28 2 16Z' fill='%23fff' stroke='%2398211f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="design">
+<header class="top">
+  <a class="brand" href="#design" aria-label="JONESES Distinctive Sheds and Playhouses">
+    <svg viewBox="0 0 64 34" aria-hidden="true"><path d="M32 2 62 17 32 32 2 17Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19 21V14.5L32 8l13 6.500V21Z" fill="currentColor"/></svg>
+    <span><b>JONESES</b><small>Distinctive Sheds &amp; Playhouses</small></span>
+  </a>
+  <nav class="nav" aria-label="Views"><a href="#design">Design a shed</a><a href="#owner">Owner view</a></nav>
+</header>
+<main>
+  <section id="v-design" aria-label="Shed designer">
+    <div class="stagewrap">
+      <canvas id="stage" aria-label="3D model of your shed. Drag to turn it. Use the Openings step to place doors and windows with a keyboard."></canvas>
+      <div id="fallback" hidden></div>
+      <div class="tools"><button type="button" data-a="undo" disabled>Undo</button><button type="button" data-a="share">Copy link</button><button type="button" data-a="packet">HOA packet</button></div>
+      <div class="views" role="group" aria-label="Camera"><button type="button" data-a="view" data-v="corner">3D</button><button type="button" data-a="view" data-v="front">Front</button><button type="button" data-a="view" data-v="right">Right</button><button type="button" data-a="view" data-v="back">Back</button><button type="button" data-a="view" data-v="left">Left</button></div>
+    </div>
+    <div class="side">
+      <div id="steps" role="tablist" aria-label="Design steps"></div>
+      <div id="panel" role="tabpanel" tabindex="-1"></div>
+      <div id="bar"></div>
+    </div>
+  </section>
+  <section id="v-owner" aria-label="Owner dashboard" hidden>
+    <div class="ohead"><div id="otabs" role="tablist" aria-label="Owner sections"></div><div class="oact"><button type="button" class="btn ghost" data-o="csv">Export CSV</button><button type="button" class="btn ghost" data-o="reset">Reset demo data</button></div></div>
+    <div id="obody"></div>
+  </section>
+</main>
+<footer class="proto">Concept demo by Firline Works. Customers are sample data; base prices were published by JONESES as of December 22, 2026. Saved in this browser only.</footer>
+<div id="packet" role="dialog" aria-modal="true" aria-label="HOA packet" hidden></div>
+<dialog id="ask"><form method="dialog"><h2>Reset demo data?</h2><p>This removes requests you submitted and restores the sample records and price book.</p><div><button class="btn ghost" value="no">Keep my data</button><button class="btn" value="yes">Reset</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This designer needs JavaScript.</noscript>
+<script src="app.js"></script>
+</body>
+</html>

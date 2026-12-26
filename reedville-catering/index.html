@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plan your event menu | Reedville Catering (prototype)</title>
+<meta name="description" content="Prototype menu and quote builder for Reedville Catering in Hillsboro, Oregon. All prices are samples.">
+<link rel="icon" href="assets/mark.png">
+<link rel="preload" href="assets/caslon-d.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-a="skip">Skip to content</a>
+<p class="proto" id="badge"><strong>Prototype.</strong> All prices are samples. Reedville Catering confirms the final menu and quote.</p>
+<header class="top">
+  <a class="word" href="#plan"><img src="assets/mark.png" alt="" width="36" height="40"><span>Reedville Catering</span></a>
+  <nav aria-label="Views"><a href="#plan" id="n-plan">Plan an event</a><a href="#owner" id="n-owner">Owner dashboard</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<div id="v-plan">
+  <section class="hero">
+    <div class="htext">
+      <h1>Build your event menu and see a sample price</h1>
+      <p>Choose dishes from the kitchen’s summer menu, note every dietary need, and leave with an itemized quote you can print.</p>
+      <button class="btn" data-a="start">Start your menu</button>
+    </div>
+    <div class="hpic"><img src="assets/hero.jpg" alt="Roasted vegetables, marble potatoes with lemon, and sliced steak on a wooden table" width="1500" height="1000"></div>
+  </section>
+  <div class="wrap" id="builder">
+    <div class="steps">
+      <section aria-labelledby="h-event"><h2 id="h-event">Your event</h2>
+        <div id="types"></div>
+        <div class="guest"><label for="guests">Guests</label><output id="gout" for="guests"></output><input type="range" id="guests" min="20" max="300" step="1"><div class="ends" aria-hidden="true"><span>20</span><span>300</span></div></div>
+        <div id="styles"></div>
+      </section>
+      <section aria-labelledby="h-menu"><div class="hrow"><h2 id="h-menu">Menu</h2><button class="link" data-a="suggest">Start from a suggested menu</button></div><div id="menu"></div></section>
+      <section aria-labelledby="h-diet"><h2 id="h-diet">Dietary needs</h2><p class="sub">Count vegan guests under Vegan only. Gluten-free and dairy-free can overlap with either.</p><div id="diet"></div><div id="cover" aria-live="polite"></div></section>
+      <section aria-labelledby="h-serv"><h2 id="h-serv">Service and rentals</h2><div id="addons"></div></section>
+      <section aria-labelledby="h-date"><h2 id="h-date">Event date</h2><div id="cal"></div></section>
+    </div>
+    <aside id="est" aria-label="Your menu and sample estimate"></aside>
+    <section class="req" id="request" aria-labelledby="h-req"><h2 id="h-req">Send your request</h2><div id="reqbody"></div></section>
+  </div>
+</div>
+<div id="v-owner" hidden></div>
+</main>
+<footer class="foot"><p>2975 SE Cornelius Pass Rd, Suite D, Hillsboro, OR 97123</p><p><a href="tel:+15036429898">503-642-9898</a> <a href="mailto:events@reedvillecatering.com">events@reedvillecatering.com</a></p><p class="fine">Concept prototype by Firline Works. Not Reedville Catering’s live site. Logo, food photos and summer menu text are from reedvillecatering.com. Requests stay in this browser and are not sent to anyone.</p></footer>
+<div id="mbar"></div>
+<div id="toast" role="status"></div>
+<dialog id="dlg" aria-label="Preview"></dialog>
+<div id="print"></div>
+<script src="data.js"></script><script src="core.js"></script><script src="customer.js"></script><script src="owner.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Event planner | The Old Schoolhouse, Newberg (concept demo)</title>
+<meta name="description" content="Concept demo: hall layouts, date pricing and tour requests for The Old Schoolhouse in Newberg, Oregon.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#plan">Skip to planner</a>
+<p class="concept">Concept demo by Firline Works. Availability and options are samples; nothing here is a booking.</p>
+<header class="top">
+  <a class="brand" href="#top"><b>The Old Schoolhouse</b><span>Newberg, Oregon. Built 1928</span></a>
+  <nav id="nav" aria-label="Main"></nav>
+</header>
+
+<main id="customer">
+  <section class="mast" id="top">
+    <div class="mast-t">
+      <h1>Lay out the room, pick a date, see the price.</h1>
+      <p>Plan a wedding or private event in the ballroom or garden, then ask for a tour.</p>
+    </div>
+    <img src="assets/schoolhouse.jpg" alt="The white 1928 schoolhouse with tall cypress trees by the front door" width="1200" height="798">
+  </section>
+
+  <section class="planner" id="plan" aria-labelledby="h-plan">
+    <div class="ctl">
+      <h2 id="h-plan">Your layout</h2>
+      <div class="guests"><label for="guests">Guests</label><output id="gOut" for="guests"></output>
+        <input type="range" id="guests" min="20" max="180" step="1"><div class="ends" aria-hidden="true"><span>20</span><span>180</span></div></div>
+      <fieldset><legend>Event</legend><div class="opts two" id="events"></div></fieldset>
+      <fieldset><legend>Space</legend><div class="opts two spaces" id="spaces"></div></fieldset>
+      <fieldset><legend>Layout</legend><div class="opts two" id="layouts"></div></fieldset>
+      <fieldset id="perWrap"><legend>Guests per 60&Prime; round</legend><div class="opts two" id="pers"></div></fieldset>
+    </div>
+    <div class="draw">
+      <div id="planSvg"></div>
+      <dl class="facts" id="facts"></dl>
+      <p class="cap" id="cap" role="status"></p>
+      <p class="fine">Tables and chairs are drawn in proportion. The room outline is a schematic, not a measured survey.</p>
+    </div>
+  </section>
+
+  <div class="book">
+    <div class="steps">
+      <section id="dates" aria-labelledby="h-dates">
+        <h2 id="h-dates">Your date</h2>
+        <div class="calwrap"><div id="cal"></div><div class="legend"><span><i class="k open"></i>Open</span><span><i class="k held"></i>Held</span><span><i class="k booked"></i>Booked</span><em>Sample availability</em></div></div>
+        <div id="dateNote" class="dnote" role="status"></div>
+        <div id="rateCard"></div>
+      </section>
+
+      <section id="package" aria-labelledby="h-pack">
+        <h2 id="h-pack">Rental and options</h2>
+        <div class="opts two packs" id="packs"></div>
+        <div id="included"></div>
+        <h3>Options <small>Sample prices, not published by the venue</small></h3>
+        <div id="adds"></div>
+      </section>
+
+      <section id="request" aria-labelledby="h-req">
+        <h2 id="h-req">Request a tour or date hold</h2>
+        <form id="form" novalidate>
+          <fieldset><legend>I would like</legend><div class="opts three" id="wants"></div></fieldset>
+          <div class="row" id="tourRow">
+            <div class="f"><label for="tourDate">Tour day</label><select id="tourDate"></select></div>
+            <div class="f"><label for="tourTime">Tour time</label><select id="tourTime"></select></div>
+          </div>
+          <div class="row">
+            <div class="f"><label for="name">Your name</label><input id="name" autocomplete="name" maxlength="80"><p class="err" id="e-name"></p></div>
+            <div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="email" maxlength="120"><p class="err" id="e-email"></p></div>
+          </div>
+          <div class="f half"><label for="phone">Phone <small>optional</small></label><input id="phone" type="tel" autocomplete="tel" maxlength="24"><p class="err" id="e-phone"></p></div>
+          <div class="f"><label for="notes">Anything the venue should know <small>optional</small></label><textarea id="notes" rows="3" maxlength="800"></textarea></div>
+          <p class="err" id="e-form" role="alert"></p>
+          <button class="btn" type="submit" id="send">Send request</button>
+          <p class="fine">This demo saves your request in this browser only. No email is sent.</p>
+        </form>
+        <div id="done" tabindex="-1" hidden></div>
+      </section>
+    </div>
+    <aside class="est" id="estimate" aria-labelledby="h-est"></aside>
+  </div>
+  <div class="bar"><div><span id="barLabel"></span><b id="barTotal"></b></div><a class="btn" href="#request">Request</a></div>
+</main>
+
+<main id="owner" hidden></main>
+
+<footer>
+  <p><b>The Old Schoolhouse</b><br>23945 NE North Valley Rd, Newberg, OR 97132<br>info@oldschoolhouse1928.com, (503) 369-0502</p>
+  <p>Sample estimate only. Final rental terms and availability are confirmed by The Old Schoolhouse. Wedding rates, capacities and photos come from oldschoolhouse1928.com, viewed December 22, 2026. Option prices, private event rates, tour times and calendar dates are samples.</p>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="brief" aria-hidden="true"></section>
+<script src="app.js"></script>
+</body>
+</html>

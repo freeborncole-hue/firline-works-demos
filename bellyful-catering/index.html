@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plan your event menu | Bellyful Catering (prototype)</title>
+<meta name="description" content="Prototype menu planner and sample quote builder for Bellyful Catering in Hillsboro, Oregon.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preload" href="assets/young.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<p class="proto" id="badge"><strong>Prototype.</strong> Quotes are sample estimates. Bellyful Catering confirms the final menu and pricing.</p>
+<header class="top">
+  <a href="#plan" class="logo"><img src="assets/logo.png" alt="Bellyful Catering" width="72" height="72"></a>
+  <nav aria-label="Views"><a href="#plan" id="n-plan">Plan an event</a><a href="#owner" id="n-owner">Owner dashboard</a></nav>
+</header>
+<main>
+<div id="v-plan">
+  <section class="hero">
+    <div class="ht"><h1>Set the table for your event</h1><p>Choose dishes from the Bellyful menu, check every dietary need, and see a sample price per guest as you go.</p><button class="btn" data-a="start">Plan your menu</button></div>
+    <img src="assets/hero.jpg" alt="Roasted rainbow carrots with orange slices and fresh herbs" width="1300" height="1100">
+  </section>
+  <div class="wrap" id="builder">
+    <div class="steps">
+      <section aria-labelledby="h-event"><h2 id="h-event">Your event</h2><div id="types"></div><div class="guest"><label for="guests">Guests</label><output id="gout" for="guests"></output><input type="range" id="guests" min="15" max="250" step="1"><div class="ends" aria-hidden="true"><span>15</span><span>250</span></div></div><div id="styles"></div></section>
+      <section aria-labelledby="h-menu"><h2 id="h-menu">Your table</h2><div class="pre"><span>Start from</span><div id="pre"></div></div><div id="table"></div><p class="mute">Select a dish on the table to remove it.</p><div id="filters" role="group" aria-label="Show only dishes that are"></div><p class="mute">Diet tags were read from Bellyful’s menu descriptions. The kitchen confirms every allergy.</p><div id="menu"></div></section>
+      <section aria-labelledby="h-diet"><h2 id="h-diet">Dietary needs</h2><p class="mute">Count a guest under each need they have.</p><div id="diet"></div><div id="cover" aria-live="polite"></div></section>
+      <section aria-labelledby="h-ext"><h2 id="h-ext">Equipment, staff and extras</h2><div id="extras"></div></section>
+      <section aria-labelledby="h-date"><h2 id="h-date">Date and arrival</h2><div id="cal"></div><div id="wins"></div></section>
+      <section id="request" aria-labelledby="h-req"><h2 id="h-req">Send your request</h2><div id="form"></div></section>
+    </div>
+    <aside id="est" aria-label="Sample quote"></aside>
+  </div>
+</div>
+<div id="v-owner" hidden></div>
+</main>
+<footer class="foot"><p>12620 SW 231st Place, Hillsboro, Oregon 97123</p><p><a href="tel:+15034075002">503-407-5002</a> <a href="mailto:BellyfulCateringCo@gmail.com">BellyfulCateringCo@gmail.com</a></p><p class="fine">Concept prototype by Firline Works. This is not Bellyful Catering’s live site. The logo, photos, dish names and prices marked “published” come from bellyfulcatering.com. Requests stay in this browser.</p></footer>
+<div id="mbar"></div><div id="toast" role="status"></div>
+<dialog id="dlg" aria-labelledby="dlgh"><form method="dialog"><h2 id="dlgh">Reset demo data?</h2><p>This removes requests, closed dates and edits, and restores four sample events.</p><div class="row"><button class="btn" value="yes">Reset data</button><button class="btn ghost" value="no">Keep it</button></div></form></dialog>
+<div id="print"></div>
+<script src="data.js"></script><script src="core.js"></script><script src="customer.js"></script><script src="owner.js"></script>
+</body>
+</html>

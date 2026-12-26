@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PAIR Construction Remodel Planner (concept demo)</title>
+<meta name="description" content="Interactive remodel planner concept built by Firline Works for PAIR Construction in Sherwood, Oregon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 2H24L32 16 24 30H8L0 16Z' fill='%230b203f'/%3E%3Cpath d='M9 13h14v9H9zM12 13v-3h8v3' fill='none' stroke='%23ede5dd' stroke-width='2.500'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#plan"><img src="assets/pair-logo.png" width="560" height="177" alt="PAIR Construction"></a>
+  <p class="cred">Family-owned since 2005 <span>CCB# 206007</span></p>
+  <nav aria-label="Views"><a href="#plan">Plan a remodel</a><a href="#owner">Owner view</a></nav>
+  <a class="tel" href="tel:+15038049180">503-804-9180</a>
+</header>
+<main>
+  <section id="v-plan" aria-label="Remodel planner">
+    <div id="stage">
+      <canvas id="gl" aria-label="3D model of the room. Drag to turn it. Click an item to include or remove it. The same choices are in the list beside it."></canvas>
+      <div id="sheet2d" hidden></div>
+      <div class="seg vt" role="group" aria-label="Drawing type"><button type="button" data-a="mode" data-v="3d">3D</button><button type="button" data-a="mode" data-v="2d">Plan</button></div>
+      <p class="legend"><i class="lg n"></i>New work <i class="lg x"></i>Stays as is <i class="lg r"></i>Removed</p>
+      <div id="tip" hidden></div>
+    </div>
+    <div class="side"><div id="form"></div><div id="bar"></div></div>
+  </section>
+  <section id="v-brief" aria-label="Project brief" hidden></section>
+  <section id="v-owner" aria-label="Owner dashboard" hidden></section>
+</main>
+<footer class="proto">Concept demo by Firline Works. Ranges use sample rates, not PAIR Construction pricing. Final pricing follows an in-home scope review. Entries stay in this browser.</footer>
+<div id="print"></div>
+<dialog id="ask"><form method="dialog"><h2></h2><p></p><div><button class="btn ghost" value="no">Cancel</button><button class="btn" value="yes"></button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This planner needs JavaScript.</noscript>
+<script src="app.js"></script>
+</body>
+</html>
